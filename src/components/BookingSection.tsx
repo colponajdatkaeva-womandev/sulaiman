@@ -16,6 +16,7 @@ import {
   VehicleClass,
   getTodayISO,
 } from '../data/siteData';
+import { bookingWhatsAppUrl } from '../data/whatsapp';
 
 interface BookingSectionProps {
   lang: Language;
@@ -133,10 +134,20 @@ export function BookingSection({
       createdAt: new Date().toISOString(),
     };
 
+    window.open(bookingWhatsAppUrl(newBooking, 'new'), '_blank', 'noopener');
     onCreateBooking(newBooking);
     setLastBooking(newBooking);
     setTimeSlot('');
     setPlateNumber('');
+  }
+
+  function handleCancel(booking: BookingRecord) {
+    // Past visits are only removed from this device's list.
+    if (booking.date >= getTodayISO()) {
+      window.open(bookingWhatsAppUrl(booking, 'cancel'), '_blank', 'noopener');
+    }
+    onCancelBooking(booking.id);
+    if (lastBooking?.id === booking.id) setLastBooking(null);
   }
 
   return (
@@ -479,6 +490,14 @@ export function BookingSection({
                     t.bays.items[lastBooking.bayId]?.fullName ?? lastBooking.bayId,
                   )}
                 </p>
+                <a
+                  href={bookingWhatsAppUrl(lastBooking, 'new')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center min-h-[44px] px-5 text-sm font-semibold text-[#1C1A16] bg-[#D4AF37] hover:bg-[#E2BE48] transition-colors"
+                >
+                  {t.booking.whatsappButton}
+                </a>
               </div>
             )}
 
@@ -513,7 +532,7 @@ export function BookingSection({
                         <button
                           type="button"
                           aria-label={`${t.booking.cancelAria} ${booking.code}`}
-                          onClick={() => onCancelBooking(booking.id)}
+                          onClick={() => handleCancel(booking)}
                           className="inline-flex items-center justify-center w-9 h-9 text-[#6E6557] hover:text-[#8F1D1D] border hairline-gold hover:border-[#C95C5C]/50 transition-colors cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />

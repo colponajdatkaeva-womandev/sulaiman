@@ -123,6 +123,7 @@ export interface TranslationBundle {
     summaryTotal: string;
     removeAria: string;
     confirmedTitle: string;
+    whatsappButton: string;
     confirmedBody: (dateLabel: string, time: string, bayName: string) => string;
     myBookingsTitle: (count: number) => string;
     cancelAria: string;
@@ -371,7 +372,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     booking: {
       kicker: 'Онлайн-запись',
       title: 'Забронируйте время в нужном боксе',
-      lead: 'Занятые слоты сразу скрываются для выбора. Запись сохраняется в браузере, чтобы вы могли проверить код брони или отменить визит в любой момент.',
+      lead: 'Заполните форму и отправьте готовое сообщение в WhatsApp. Если время уже занято, мы напишем вам и предложим другое.',
       bayLabel: 'Выберите камеру',
       serviceLabel: 'Услуга',
       vehicleLabel: 'Класс автомобиля',
@@ -381,7 +382,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       phoneLabel: 'Телефон',
       plateLabel: 'Госномер (необяз.)',
       platePlaceholder: '02 KG 777 AAA',
-      submitPrefix: 'Подтвердить запись',
+      submitPrefix: 'Записаться через WhatsApp',
       summaryTitle: 'Сводка заказа',
       summaryBay: 'Камера',
       summaryService: 'Услуга',
@@ -392,9 +393,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       summaryCafeEmpty: 'Позиции не добавлены. Вы можете выбрать кофе, чай или горячее в разделе меню выше.',
       summaryTotal: 'Итого к оплате',
       removeAria: 'Убрать',
-      confirmedTitle: 'Запись подтверждена',
+      confirmedTitle: 'Осталось отправить сообщение',
+      whatsappButton: 'Открыть WhatsApp',
       confirmedBody: (dateLabel, time, bayName) =>
-        `Ждём вас ${dateLabel} в ${time} (${bayName}). Оплата на месте после осмотра автомобиля.`,
+        `${dateLabel} в ${time} (${bayName}). Нажмите «Отправить» в WhatsApp — без этого мы не увидим вашу запись. Оплата на месте после осмотра автомобиля.`,
       myBookingsTitle: (count) => `Мои записи (${count})`,
       cancelAria: 'Отменить запись',
       cafeCountSuffix: (count) => ` · кафе: ${count}`,
@@ -642,7 +644,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     booking: {
       kicker: 'Онлайн жазылуу',
       title: 'Керектүү бокстон убакыт брондоңуз',
-      lead: 'Бош эмес убакыттар дароо жабылат. Жазылуу браузериңизде сакталат, каалаган убакта кодду текшерип же жокко чыгара аласыз.',
+      lead: 'Форманы толтуруп, даяр билдирүүнү WhatsApp аркылуу жөнөтүңүз. Убакыт бош эмес болсо, сизге жазып, башка убакыт сунуштайбыз.',
       bayLabel: 'Камераны тандаңыз',
       serviceLabel: 'Кызмат',
       vehicleLabel: 'Унаанын классы',
@@ -652,7 +654,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       phoneLabel: 'Телефон',
       plateLabel: 'Мамлекеттик номер (милдеттүү эмес)',
       platePlaceholder: '02 KG 777 AAA',
-      submitPrefix: 'Жазылууну ырастоо',
+      submitPrefix: 'WhatsApp аркылуу жазылуу',
       summaryTitle: 'Буйрутманын жыйынтыгы',
       summaryBay: 'Камера',
       summaryService: 'Кызмат',
@@ -663,9 +665,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       summaryCafeEmpty: 'Азыр эч нерсе кошула элек. Жогорку менюдан кофе, чай же тамак тандай аласыз.',
       summaryTotal: 'Төлөнө турган сумма',
       removeAria: 'Өчүрүү',
-      confirmedTitle: 'Жазылуу ырасталды',
+      confirmedTitle: 'Билдирүүнү жөнөтүү гана калды',
+      whatsappButton: 'WhatsApp ачуу',
       confirmedBody: (dateLabel, time, bayName) =>
-        `Сизди ${dateLabel}, саат ${time} убагында күтөбүз (${bayName}). Төлөм унааны карап чыккандан кийин жеринде жүргүзүлөт.`,
+        `${dateLabel}, саат ${time} (${bayName}). WhatsApp'та «Жөнөтүү» баскычын басыңыз, антпесе жазылууңузду көрбөй калабыз. Төлөм унааны карап чыккандан кийин жеринде жүргүзүлөт.`,
       myBookingsTitle: (count) => `Менин жазылууларым (${count})`,
       cancelAria: 'Жазылууну жокко чыгаруу',
       cafeCountSuffix: (count) => ` · кафе: ${count}`,
@@ -913,7 +916,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     booking: {
       kicker: 'Online Booking',
       title: 'Reserve a time slot in your preferred bay',
-      lead: 'Taken slots are disabled automatically. Bookings are saved in your browser so you can review your code or cancel anytime.',
+      lead: 'Fill in the form and send the ready-made message in WhatsApp. If the time is already taken, we will write to you and suggest another.',
       bayLabel: 'Choose a bay',
       serviceLabel: 'Service',
       vehicleLabel: 'Vehicle class',
@@ -923,7 +926,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       phoneLabel: 'Phone number',
       plateLabel: 'License plate (optional)',
       platePlaceholder: '02 KG 777 AAA',
-      submitPrefix: 'Confirm Booking',
+      submitPrefix: 'Book via WhatsApp',
       summaryTitle: 'Order Summary',
       summaryBay: 'Bay',
       summaryService: 'Service',
@@ -934,9 +937,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       summaryCafeEmpty: 'No items added yet. Pick coffee, tea, or hot dishes from the menu above.',
       summaryTotal: 'Total due on site',
       removeAria: 'Remove',
-      confirmedTitle: 'Booking Confirmed',
+      confirmedTitle: 'One step left: send the message',
+      whatsappButton: 'Open WhatsApp',
       confirmedBody: (dateLabel, time, bayName) =>
-        `We look forward to seeing you on ${dateLabel} at ${time} (${bayName}). Pay on site after inspecting your vehicle.`,
+        `${dateLabel} at ${time} (${bayName}). Press Send in WhatsApp, otherwise we will not see your booking. Pay on site after inspecting your vehicle.`,
       myBookingsTitle: (count) => `My Bookings (${count})`,
       cancelAria: 'Cancel booking',
       cafeCountSuffix: (count) => ` · cafe items: ${count}`,
