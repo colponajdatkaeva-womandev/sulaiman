@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { registerBookingRoutes } from './bookings.ts';
 
 dotenv.config();
 
@@ -120,7 +121,10 @@ function buildConversationTranscript(messages: IncomingMessage[]): string {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
+
+  registerBookingRoutes(app);
 
   app.post('/api/chat', async (req: Request, res: Response) => {
     try {

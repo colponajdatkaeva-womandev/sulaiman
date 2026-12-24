@@ -133,7 +133,10 @@ export interface TranslationBundle {
       phone: string;
       date: string;
       slot: string;
+      send: string;
+      cancel: string;
     };
+    sending: string;
   };
   footer: {
     description: string;
@@ -404,7 +407,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: 'Введите корректный номер телефона.',
         date: 'Выберите дату визита.',
         slot: 'Выберите свободное время для выбранной камеры.',
+        send: 'Не удалось отправить запись. Попробуйте ещё раз или позвоните: +996 555 240 300.',
+        cancel: 'Не удалось отменить запись. Попробуйте ещё раз или позвоните: +996 555 240 300.',
       },
+      sending: 'Отправляем…',
     },
     footer: {
       description:
@@ -675,7 +681,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: 'Телефон номерин туура киргизиңиз.',
         date: 'Келүү күнүн тандаңыз.',
         slot: 'Тандалган камера үчүн бош убакытты тандаңыз.',
+        send: 'Жазылуу жөнөтүлгөн жок. Кайра аракет кылыңыз же чалыңыз: +996 555 240 300.',
+        cancel: 'Жазылуу жокко чыгарылган жок. Кайра аракет кылыңыз же чалыңыз: +996 555 240 300.',
       },
+      sending: 'Жөнөтүлүүдө…',
     },
     footer: {
       description:
@@ -946,7 +955,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: 'Please enter a valid phone number.',
         date: 'Please choose a visit date.',
         slot: 'Please pick an available time slot for this bay.',
+        send: 'Your booking was not sent. Please try again or call +996 555 240 300.',
+        cancel: 'Your booking was not cancelled. Please try again or call +996 555 240 300.',
       },
+      sending: 'Sending…',
     },
     footer: {
       description:

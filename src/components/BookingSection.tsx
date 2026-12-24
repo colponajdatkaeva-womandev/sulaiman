@@ -53,6 +53,9 @@ export function BookingSection({
   const [phone, setPhone] = useState<string>('');
   const [plateNumber, setPlateNumber] = useState<string>('');
   const [errorKey, setErrorKey] = useState<keyof typeof t.booking.errors | ''>('');
+  const [isSending, setIsSending] = useState(false);
+  const [cancellingId, setCancellingId] = useState('');
+  const [cancelFailed, setCancelFailed] = useState(false);
   const [lastBooking, setLastBooking] = useState<BookingRecord | null>(null);
 
   const selectedService = useMemo(
@@ -87,8 +90,9 @@ export function BookingSection({
   const cafeTotal = selectedCafeItems.reduce((sum, item) => sum + item.price, 0);
   const totalPrice = washPrice + cafeTotal;
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (isSending) return;
     setErrorKey('');
 
     const trimmedName = customerName.trim();
@@ -114,10 +118,45 @@ export function BookingSection({
       return;
     }
 
-    const codeNum = Math.floor(1000 + Math.random() * 9000);
+    setIsSending(true);
+    let code = '';
+    try {
+      const response = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: trimmedName,
+          phone: phone.trim(),
+          plateNumber: plateNumber.trim().toUpperCase(),
+          vehicleClass,
+          bayId: selectedBay.id,
+          serviceId: selectedService.id,
+          date,
+          timeSlot,
+          cafeItemIds,
+        }),
+      });
+      if (response.status === 409) {
+        setErrorKey('slot');
+        setTimeSlot('');
+        return;
+      }
+      const data = (await response.json().catch(() => ({}))) as { code?: string };
+      if (!response.ok || !data.code) {
+        setErrorKey('send');
+        return;
+      }
+      code = data.code;
+    } catch {
+      setErrorKey('send');
+      return;
+    } finally {
+      setIsSending(false);
+    }
+
     const newBooking: BookingRecord = {
       id: `bk-${Date.now()}`,
-      code: `SL-${codeNum}`,
+      code,
       customerName: trimmedName,
       phone: phone.trim(),
       plateNumber: plateNumber.trim().toUpperCase(),
@@ -137,6 +176,33 @@ export function BookingSection({
     setLastBooking(newBooking);
     setTimeSlot('');
     setPlateNumber('');
+  }
+
+  async function handleCancel(booking: BookingRecord) {
+    if (cancellingId) return;
+    setCancelFailed(false);
+    // Past visits are only removed from this device's list.
+    if (booking.date >= getTodayISO()) {
+      setCancellingId(booking.id);
+      try {
+        const response = await fetch('/api/bookings/cancel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(booking),
+        });
+        if (!response.ok) {
+          setCancelFailed(true);
+          return;
+        }
+      } catch {
+        setCancelFailed(true);
+        return;
+      } finally {
+        setCancellingId('');
+      }
+    }
+    onCancelBooking(booking.id);
+    if (lastBooking?.id === booking.id) setLastBooking(null);
   }
 
   return (
@@ -363,9 +429,12 @@ export function BookingSection({
 
             <button
               type="submit"
-              className="w-full min-h-[50px] px-6 py-3 text-sm font-semibold text-[#1C1A16] bg-[#D4AF37] hover:bg-[#E2BE48] transition-colors duration-200 cursor-pointer"
+              disabled={isSending}
+              className="w-full min-h-[50px] px-6 py-3 text-sm font-semibold text-[#1C1A16] bg-[#D4AF37] hover:bg-[#E2BE48] transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              {t.booking.submitPrefix} · {formatLocalizedPrice(totalPrice, lang)}
+              {isSending
+                ? t.booking.sending
+                : `${t.booking.submitPrefix} · ${formatLocalizedPrice(totalPrice, lang)}`}
             </button>
           </form>
 
@@ -487,6 +556,11 @@ export function BookingSection({
                 <h3 className="text-base font-semibold text-[#1C1A16] mb-4">
                   {t.booking.myBookingsTitle(bookings.length)}
                 </h3>
+                {cancelFailed && (
+                  <p role="alert" className="mb-4 text-sm text-[#8F1D1D]">
+                    {t.booking.errors.cancel}
+                  </p>
+                )}
                 <ul className="divide-y divide-[#9A761C]/18">
                   {bookings.map((booking) => (
                     <li key={booking.id} className="py-4 first:pt-0 last:pb-0">
@@ -513,7 +587,8 @@ export function BookingSection({
                         <button
                           type="button"
                           aria-label={`${t.booking.cancelAria} ${booking.code}`}
-                          onClick={() => onCancelBooking(booking.id)}
+                          disabled={cancellingId !== ''}
+                          onClick={() => void handleCancel(booking)}
                           className="inline-flex items-center justify-center w-9 h-9 text-[#6E6557] hover:text-[#8F1D1D] border hairline-gold hover:border-[#C95C5C]/50 transition-colors cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />
