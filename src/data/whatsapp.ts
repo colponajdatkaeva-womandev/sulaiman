@@ -8,7 +8,7 @@ import {
 } from './siteData';
 
 // Number that receives bookings: country code first, digits only.
-const WHATSAPP_NUMBER = '996880658595';
+const WHATSAPP_NUMBER = '996558857565';
 
 /** Opens a chat with the booking details filled in; the client still has to press Send. */
 export function bookingWhatsAppUrl(booking: BookingRecord, kind: 'new' | 'cancel'): string {
