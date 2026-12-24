@@ -1,0 +1,6 @@
+{
+  "name": "Автомойка Сулайман",
+  "description": "Трёхкамерная автомойка в золотисто-чёрном стиле с онлайн-записью по боксам и кафе «Сулайман» рядом.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

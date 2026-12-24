@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "El Messiri", "Manrope", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F8F5EE;
+  --color-parchment: #EFEBE1;
+  --color-paper: #FFFDFA;
+  --color-ink: #1C1A16;
+  --color-ink-soft: #2A2620;
+  --color-muted: #595246;
+  --color-muted-soft: #6E6557;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #E2BE48;
+  --color-gold-ink: #8A6510;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F8F5EE;
+  color: #1C1A16;
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #B08618;
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-gold {
+  border-color: rgba(154, 118, 28, 0.24);
+}
+
+.hairline-gold-strong {
+  border-color: rgba(154, 118, 28, 0.56);
+}
+
+.hairline-gold-dark {
+  border-color: rgba(212, 175, 55, 0.24);
+}
