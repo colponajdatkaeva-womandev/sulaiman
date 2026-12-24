@@ -323,10 +323,10 @@ export function LocationSection({ lang }: LocationSectionProps) {
                     <dt className="text-xs text-[#6E6557]">{copy.phoneLabel}</dt>
                     <dd className="mt-0.5">
                       <a
-                        href="tel:+996555240300"
+                        href="tel:+996558857565"
                         className="text-[#1C1A16] hover:text-[#8A6510] font-medium tabular-nums transition-colors"
                       >
-                        +996 555 240 300
+                        +996 558 857 565
                       </a>
                     </dd>
                   </div>

@@ -69,10 +69,10 @@ export function Footer({ lang, onLanguageChange }: FooterProps) {
                 <dt className="sr-only">{t.footer.phoneLabel}</dt>
                 <dd>
                   <a
-                    href="tel:+996555240300"
+                    href="tel:+996558857565"
                     className="text-[#FFFDFA] hover:text-[#E5C662] transition-colors tabular-nums"
                   >
-                    +996 555 240 300
+                    +996 558 857 565
                   </a>
                 </dd>
               </div>
