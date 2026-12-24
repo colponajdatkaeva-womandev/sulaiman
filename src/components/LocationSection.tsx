@@ -38,7 +38,7 @@ const LOCATION_COPY: Record<
     openInMaps: string;
     markerTitle: string;
     infoSubtitle: string;
-    missingKey: string;
+    mapPlace: string;
     loadError: string;
     searchQuery: string;
   }
@@ -55,7 +55,7 @@ const LOCATION_COPY: Record<
     openInMaps: 'Открыть в Google Картах',
     markerTitle: 'Автомойка и кафе «Сулайман» — Казарман',
     infoSubtitle: '3 закрытых бокса и кафе рядом',
-    missingKey: 'Ключ Google Карт не настроен.',
+    mapPlace: 'Казарман, Кыргызстан',
     loadError: 'Не удалось уточнить координаты на карте. Проверьте подключение к сети.',
     searchQuery: 'Kazarman, Kyrgyzstan',
   },
@@ -71,14 +71,14 @@ const LOCATION_COPY: Record<
     openInMaps: 'Google Картадан ачуу',
     markerTitle: '«Сулайман» унаа жуучу жайы жана кафеси — Казарман',
     infoSubtitle: '3 жабык бокс жана жанында кафе',
-    missingKey: 'Google Карта ачкычы туураланган эмес.',
+    mapPlace: 'Казарман, Кыргызстан',
     loadError: 'Картадан координаттарды алуу мүмкүн болбоду. Интернет байланышын текшериңиз.',
     searchQuery: 'Kazarman, Kyrgyzstan',
   },
   en: {
     kicker: 'Find Us',
     title: 'Kazarman — Sulayman Car Wash & Cafe',
-    lead: 'Located in Kazarman. Use the interactive map to view the area or open directions in Google Maps.',
+    lead: 'Located in Kazarman. Open the map to view the area or get directions.',
     addressLabel: 'Address',
     defaultAddress: 'Kazarman, Kyrgyzstan (next to Sulayman Cafe)',
     hoursLabel: 'Opening Hours',
@@ -87,7 +87,7 @@ const LOCATION_COPY: Record<
     openInMaps: 'Open in Google Maps',
     markerTitle: 'Sulayman Car Wash & Cafe — Kazarman',
     infoSubtitle: '3 enclosed bays & cafe next door',
-    missingKey: 'Google Maps API key is not configured.',
+    mapPlace: 'Kazarman, Kyrgyzstan',
     loadError: 'Could not load exact location details right now. Please check your connection.',
     searchQuery: 'Kazarman, Kyrgyzstan',
   },
@@ -343,28 +343,39 @@ export function LocationSection({ lang }: LocationSectionProps) {
               )}
             </div>
 
-            <div className="mt-8">
-              <a
-                href={mapsLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#1C1A16] bg-[#D4AF37] hover:bg-[#E2BE48] transition-colors whitespace-nowrap"
-              >
-                <span>{copy.openInMaps}</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
+            {apiKey && (
+              <div className="mt-8">
+                <a
+                  href={mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#1C1A16] bg-[#D4AF37] hover:bg-[#E2BE48] transition-colors whitespace-nowrap"
+                >
+                  <span>{copy.openInMaps}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-7 border hairline-gold bg-[#EFEBE1] overflow-hidden">
             <div className="w-full h-[380px] sm:h-[440px] lg:h-full lg:min-h-[440px]">
               {!apiKey ? (
-                <div className="w-full h-full flex flex-col items-center justify-center px-6 text-center bg-[#EFEBE1]">
-                  <MapPin className="w-8 h-8 text-[#8A6510] mb-3" />
-                  <p className="text-sm text-[#1C1A16] font-medium">
-                    {copy.missingKey}
-                  </p>
-                </div>
+                <a
+                  href={mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full h-full flex flex-col items-center justify-center px-6 text-center bg-[#EFEBE1]"
+                >
+                  <MapPin className="w-12 h-12 text-[#8A6510] mb-4" />
+                  <span className="font-display text-2xl font-bold text-[#1C1A16]">
+                    {copy.mapPlace}
+                  </span>
+                  <span className="mt-6 inline-flex items-center justify-center gap-2 min-h-[56px] px-8 py-3 text-base font-semibold text-[#1C1A16] bg-[#D4AF37] group-hover:bg-[#E2BE48] transition-colors">
+                    {copy.openInMaps}
+                    <ExternalLink className="w-5 h-5" />
+                  </span>
+                </a>
               ) : (
                 <APIProvider
                   apiKey={apiKey}
