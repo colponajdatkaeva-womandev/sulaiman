@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Language, LocalizedBay, TRANSLATIONS } from '../data/i18n';
 import { BAYS } from '../data/siteData';
+import { COMING_SOON } from '../data/launch';
 import { ResilientImage } from './ResilientImage';
 
 interface BaysSectionProps {
@@ -84,18 +85,20 @@ function BayCard({
           <span className="text-xs text-[#595246]">
             {isSelected ? selectedNote : bay.focus}
           </span>
-          <button
-            type="button"
-            onClick={onSelect}
-            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-              isSelected
-                ? 'bg-[#D4AF37] text-[#1C1A16]'
-                : 'text-[#1C1A16] border hairline-gold hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
-            }`}
-          >
-            <span>{isSelected ? selectedBtn : selectBtn}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+          {!COMING_SOON && (
+            <button
+              type="button"
+              onClick={onSelect}
+              className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                isSelected
+                  ? 'bg-[#D4AF37] text-[#1C1A16]'
+                  : 'text-[#1C1A16] border hairline-gold hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
+              }`}
+            >
+              <span>{isSelected ? selectedBtn : selectBtn}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
     </article>
@@ -136,7 +139,7 @@ export function BaysSection({ lang, selectedBayId, onSelectBay }: BaysSectionPro
                 selectedBtn={t.bays.selectedBtn}
                 selectBtn={t.bays.selectBtn}
                 featured={bay.featured}
-                isSelected={selectedBayId === bay.id}
+                isSelected={!COMING_SOON && selectedBayId === bay.id}
                 onSelect={() => onSelectBay(bay.id)}
               />
             );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { Language, TRANSLATIONS, formatLocalizedPrice } from '../data/i18n';
+import { COMING_SOON } from '../data/launch';
 import { CAFE_MENU, CafeCategory, SITE_IMAGES } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 
@@ -164,28 +165,30 @@ export function CafeSection({
                     <span className="font-display text-2xl font-bold text-[#8A6510] tabular-nums whitespace-nowrap">
                       {formatLocalizedPrice(item.price, lang)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onToggleCafeItem(item.id)}
-                      aria-pressed={isAdded}
-                      className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-                        isAdded
-                          ? 'bg-[#D4AF37] text-[#1C1A16]'
-                          : 'border hairline-gold bg-[#F8F5EE] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>{t.cafe.addedBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="w-4 h-4" />
-                          <span>{t.cafe.addBtn}</span>
-                        </>
-                      )}
-                    </button>
+                    {!COMING_SOON && (
+                      <button
+                        type="button"
+                        onClick={() => onToggleCafeItem(item.id)}
+                        aria-pressed={isAdded}
+                        className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                          isAdded
+                            ? 'bg-[#D4AF37] text-[#1C1A16]'
+                            : 'border hairline-gold bg-[#F8F5EE] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
+                        }`}
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check className="w-4 h-4" />
+                            <span>{t.cafe.addedBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="w-4 h-4" />
+                            <span>{t.cafe.addBtn}</span>
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>
@@ -231,28 +234,30 @@ export function CafeSection({
                       <span className="font-display text-xl font-bold text-[#8A6510] tabular-nums whitespace-nowrap">
                         {formatLocalizedPrice(item.price, lang)}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => onToggleCafeItem(item.id)}
-                        aria-pressed={isAdded}
-                        className={`inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                          isAdded
-                            ? 'bg-[#D4AF37] text-[#1C1A16]'
-                            : 'border hairline-gold bg-[#F8F5EE] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
-                        }`}
-                      >
-                        {isAdded ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span>{t.cafe.addedBtn}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="w-3.5 h-3.5" />
-                            <span>{t.cafe.addBtn}</span>
-                          </>
-                        )}
-                      </button>
+                      {!COMING_SOON && (
+                        <button
+                          type="button"
+                          onClick={() => onToggleCafeItem(item.id)}
+                          aria-pressed={isAdded}
+                          className={`inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                            isAdded
+                              ? 'bg-[#D4AF37] text-[#1C1A16]'
+                              : 'border hairline-gold bg-[#F8F5EE] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
+                          }`}
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" />
+                              <span>{t.cafe.addedBtn}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-3.5 h-3.5" />
+                              <span>{t.cafe.addBtn}</span>
+                            </>
+                          )}
+                        </button>
+                      )}
                     </div>
                   </div>
                 );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Language, TRANSLATIONS, formatLocalizedPrice } from '../data/i18n';
+import { COMING_SOON } from '../data/launch';
 import {
   BAYS,
   SERVICES,
@@ -105,7 +106,7 @@ export function ServicesSection({
 
         <div className="border-t border-b hairline-gold divide-y divide-[#9A761C]/20">
           {filteredServices.map((service) => {
-            const isSelected = selectedServiceId === service.id;
+            const isSelected = !COMING_SOON && selectedServiceId === service.id;
             const bayNumber = bayNumberById.get(service.recommendedBayId) ?? '01';
             const price = service.prices[vehicleClass];
             const localized = t.services.items[service.id];
@@ -144,17 +145,19 @@ export function ServicesSection({
                   </div>
 
                   <div className="md:col-span-3 md:flex md:justify-end">
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(service.id, service.recommendedBayId)}
-                      className={`min-h-[42px] px-5 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-                        isSelected
-                          ? 'bg-[#D4AF37] text-[#1C1A16]'
-                          : 'border hairline-gold bg-[#FFFDFA] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
-                      }`}
-                    >
-                      {isSelected ? t.services.selectedBtn : t.services.selectBtn}
-                    </button>
+                    {!COMING_SOON && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service.id, service.recommendedBayId)}
+                        className={`min-h-[42px] px-5 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                          isSelected
+                            ? 'bg-[#D4AF37] text-[#1C1A16]'
+                            : 'border hairline-gold bg-[#FFFDFA] text-[#1C1A16] hover:bg-[#1C1A16] hover:text-[#F8F5EE]'
+                        }`}
+                      >
+                        {isSelected ? t.services.selectedBtn : t.services.selectBtn}
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

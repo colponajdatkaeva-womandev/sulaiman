@@ -13,7 +13,9 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { LocationSection } from './components/LocationSection';
 import { ServicesSection } from './components/ServicesSection';
+import { WaitlistSection } from './components/WaitlistSection';
 import { Language, TRANSLATIONS } from './data/i18n';
+import { COMING_SOON } from './data/launch';
 import { BookingRecord, VehicleClass } from './data/siteData';
 
 const STORAGE_KEY = 'sulayman_carwash_bookings_v1';
@@ -162,20 +164,24 @@ export default function App() {
           onProceedToBooking={() => scrollToSection('booking')}
         />
 
-        <BookingSection
-          lang={lang}
-          selectedBayId={selectedBayId}
-          selectedServiceId={selectedServiceId}
-          vehicleClass={vehicleClass}
-          cafeItemIds={cafeItemIds}
-          bookings={bookings}
-          onBayChange={setSelectedBayId}
-          onServiceChange={setSelectedServiceId}
-          onVehicleClassChange={setVehicleClass}
-          onRemoveCafeItem={handleRemoveCafeItem}
-          onCreateBooking={handleCreateBooking}
-          onCancelBooking={handleCancelBooking}
-        />
+        {COMING_SOON ? (
+          <WaitlistSection lang={lang} />
+        ) : (
+          <BookingSection
+            lang={lang}
+            selectedBayId={selectedBayId}
+            selectedServiceId={selectedServiceId}
+            vehicleClass={vehicleClass}
+            cafeItemIds={cafeItemIds}
+            bookings={bookings}
+            onBayChange={setSelectedBayId}
+            onServiceChange={setSelectedServiceId}
+            onVehicleClassChange={setVehicleClass}
+            onRemoveCafeItem={handleRemoveCafeItem}
+            onCreateBooking={handleCreateBooking}
+            onCancelBooking={handleCancelBooking}
+          />
+        )}
 
         <LocationSection lang={lang} />
       </main>

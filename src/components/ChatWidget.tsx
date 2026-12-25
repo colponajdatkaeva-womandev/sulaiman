@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { MessageSquare, RotateCcw, Send, X } from 'lucide-react';
 import { Language } from '../data/i18n';
+import { COMING_SOON } from '../data/launch';
 
 interface ChatMessage {
   id: string;
@@ -92,16 +93,41 @@ const CHAT_COPY: Record<Language, ChatCopy> = {
   },
 };
 
+const COMING_SOON_CHAT: Record<Language, Pick<ChatCopy, 'bookLink' | 'welcome' | 'suggestions'>> = {
+  ru: {
+    bookLink: 'Узнать об открытии',
+    welcome:
+      'Здравствуйте! Автомойка «Сулайман» ещё не открыта, мы планируем открыться летом 2027 года. Расскажу о будущих услугах, ориентировочных ценах и кафе.',
+    suggestions: ['Когда вы откроетесь?', 'Какие услуги будут?', 'Сколько примерно будет стоить мойка?'],
+  },
+  ky: {
+    bookLink: 'Ачылышын билүү',
+    welcome:
+      'Саламатсызбы! «Сулайман» унаа жуучу жайы азырынча ачыла элек, 2027-жылдын жайында ачууну пландап жатабыз. Болочок кызматтар, болжолдуу баалар жана кафе тууралуу айтып берем.',
+    suggestions: ['Качан ачыласыздар?', 'Кандай кызматтар болот?', 'Жуу болжол менен канча турат?'],
+  },
+  en: {
+    bookLink: 'Get opening news',
+    welcome:
+      'Hello! The Sulayman car wash is not open yet; we plan to open in summer 2027. I can tell you about the planned services, estimated prices and the cafe.',
+    suggestions: ['When do you open?', 'What services will you offer?', 'Roughly how much will a wash cost?'],
+  },
+};
+
+function getChatCopy(lang: Language): ChatCopy {
+  return COMING_SOON ? { ...CHAT_COPY[lang], ...COMING_SOON_CHAT[lang] } : CHAT_COPY[lang];
+}
+
 function makeWelcomeMessage(lang: Language): ChatMessage {
   return {
     id: `welcome-${lang}`,
     role: 'assistant',
-    text: CHAT_COPY[lang].welcome,
+    text: getChatCopy(lang).welcome,
   };
 }
 
 export function ChatWidget({ lang, onBookClick }: ChatWidgetProps) {
-  const copy = CHAT_COPY[lang];
+  const copy = getChatCopy(lang);
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [makeWelcomeMessage(lang)]);
   const [input, setInput] = useState('');

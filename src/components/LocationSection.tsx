@@ -10,7 +10,8 @@ import {
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
-import { Language } from '../data/i18n';
+import { Language, TRANSLATIONS } from '../data/i18n';
+import { COMING_SOON } from '../data/launch';
 
 interface LocationSectionProps {
   lang: Language;
@@ -98,6 +99,32 @@ const FALLBACK_MAPS_URL =
 
 // Neutral wide regional center (Kyrgyzstan) shown only until Places API resolves Kazarman.
 const INITIAL_REGIONAL_CENTER = { lat: 41.2, lng: 74.7 };
+
+const COMING_SOON_LEAD: Record<Language, string> = {
+  ru: 'Автомойка откроется в Казармане. Точное место покажем на карте ближе к открытию.',
+  ky: 'Унаа жуучу жай Казарманда ачылат. Так жерин ачылышка жакын картадан көрсөтөбүз.',
+  en: 'The car wash will open in Kazarman. We will show the exact spot on the map closer to opening.',
+};
+
+const COMING_SOON_TITLE: Record<Language, string> = {
+  ru: 'Казарман — здесь откроется «Сулайман»',
+  ky: 'Казарман — «Сулайман» ушул жерде ачылат',
+  en: 'Kazarman — the future home of Sulayman',
+};
+
+function getLocationCopy(lang: Language) {
+  const copy = LOCATION_COPY[lang];
+  if (!COMING_SOON) return copy;
+  const { footer } = TRANSLATIONS[lang];
+  return {
+    ...copy,
+    title: COMING_SOON_TITLE[lang],
+    lead: COMING_SOON_LEAD[lang],
+    defaultAddress: footer.address,
+    hoursLabel: footer.hoursLabel,
+    hoursValue: footer.hours,
+  };
+}
 
 function isQuotaError(err: unknown): boolean {
   const text = err instanceof Error ? err.message : String(err);
@@ -268,7 +295,7 @@ function KazarmanMapInner({ lang, copy, onResolved, onError }: InnerMapProps) {
 }
 
 export function LocationSection({ lang }: LocationSectionProps) {
-  const copy = LOCATION_COPY[lang];
+  const copy = getLocationCopy(lang);
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
   const [resolvedPlace, setResolvedPlace] = useState<ResolvedPlace | null>(null);
   const [mapError, setMapError] = useState<string>('');

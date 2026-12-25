@@ -1,3 +1,5 @@
+import { COMING_SOON_TEXTS, mergeTexts } from './comingSoon';
+import { COMING_SOON } from './launch';
 import { CafeCategory, ServiceCategory, VehicleClass } from './siteData';
 
 export type Language = 'ru' | 'ky' | 'en';
@@ -156,7 +158,7 @@ export interface TranslationBundle {
   };
 }
 
-export const TRANSLATIONS: Record<Language, TranslationBundle> = {
+const OPEN_TRANSLATIONS: Record<Language, TranslationBundle> = {
   ru: {
     documentTitle: 'Автомойка Сулайман — 3 бокса и кафе рядом',
     nav: {
@@ -973,6 +975,14 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
   },
 };
+
+export const TRANSLATIONS: Record<Language, TranslationBundle> = COMING_SOON
+  ? {
+      ru: mergeTexts<TranslationBundle>(OPEN_TRANSLATIONS.ru, COMING_SOON_TEXTS.ru),
+      ky: mergeTexts<TranslationBundle>(OPEN_TRANSLATIONS.ky, COMING_SOON_TEXTS.ky),
+      en: mergeTexts<TranslationBundle>(OPEN_TRANSLATIONS.en, COMING_SOON_TEXTS.en),
+    }
+  : OPEN_TRANSLATIONS;
 
 const KY_MONTHS_GENITIVE = [
   'январь',

@@ -29,3 +29,7 @@ export function bookingWhatsAppUrl(booking: BookingRecord, kind: 'new' | 'cancel
   ];
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+export function waitlistWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
