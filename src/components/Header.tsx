@@ -30,7 +30,7 @@ export function Header({ lang, onBookClick }: HeaderProps) {
 
         <nav
           aria-label={t.nav.ariaLabel}
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-[#595246]"
+          className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#595246]"
         >
           {navLinks.map((link) => (
             <a
@@ -50,7 +50,7 @@ export function Header({ lang, onBookClick }: HeaderProps) {
               setMobileOpen(false);
               onBookClick();
             }}
-            className="hidden md:inline-flex items-center justify-center min-h-[42px] px-5 py-2 text-sm font-semibold text-[#F8F5EE] bg-[#1C1A16] hover:bg-[#322D25] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex items-center justify-center min-h-[42px] px-5 py-2 text-sm font-semibold text-[#F8F5EE] bg-[#1C1A16] hover:bg-[#322D25] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
           >
             {t.nav.book}
           </button>
@@ -60,7 +60,7 @@ export function Header({ lang, onBookClick }: HeaderProps) {
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#1C1A16] border hairline-gold bg-[#FFFDFA] cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#1C1A16] border hairline-gold bg-[#FFFDFA] cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -68,7 +68,7 @@ export function Header({ lang, onBookClick }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-[#FFFDFA] border-t hairline-gold px-5 py-5">
+        <div className="lg:hidden bg-[#FFFDFA] border-t hairline-gold px-5 py-5">
           <nav className="flex flex-col divide-y divide-[#9A761C]/18">
             {navLinks.map((link) => (
               <a

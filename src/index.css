@@ -57,3 +57,10 @@ html {
 .hairline-gold-dark {
   border-color: rgba(212, 175, 55, 0.24);
 }
+
+/* Lets long words wrap instead of widening the page on very small screens. */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}

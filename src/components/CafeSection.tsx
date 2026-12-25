@@ -54,7 +54,7 @@ export function CafeSection({
     <section id="cafe" className="py-20 lg:py-24 bg-[#F8F5EE] border-t hairline-gold">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-12">
-          <div className="lg:col-span-6 flex flex-col justify-between">
+          <div className="min-w-0 lg:col-span-6 flex flex-col justify-between">
             <div>
               <p className="text-sm font-semibold text-[#8A6510] mb-3">
                 {t.cafe.kicker}
@@ -102,8 +102,8 @@ export function CafeSection({
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[260px] border hairline-gold bg-[#EFEBE1] overflow-hidden">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[260px] border hairline-gold bg-[#EFEBE1] overflow-hidden">
               <ResilientImage
                 src={SITE_IMAGES.cafe}
                 alt={t.cafe.imageAlt}
