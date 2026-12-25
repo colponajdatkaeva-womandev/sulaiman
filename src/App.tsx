@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { LocationSection } from './components/LocationSection';
+import { SelfServiceSection } from './components/SelfServiceSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WaitlistSection } from './components/WaitlistSection';
 import { Language, TRANSLATIONS } from './data/i18n';
@@ -143,19 +144,25 @@ export default function App() {
           onCafeClick={() => scrollToSection('cafe')}
         />
 
-        <BaysSection
-          lang={lang}
-          selectedBayId={selectedBayId}
-          onSelectBay={handleSelectBay}
-        />
+        {COMING_SOON ? (
+          <SelfServiceSection lang={lang} />
+        ) : (
+          <>
+            <BaysSection
+              lang={lang}
+              selectedBayId={selectedBayId}
+              onSelectBay={handleSelectBay}
+            />
 
-        <ServicesSection
-          lang={lang}
-          vehicleClass={vehicleClass}
-          selectedServiceId={selectedServiceId}
-          onVehicleClassChange={setVehicleClass}
-          onSelectService={handleSelectService}
-        />
+            <ServicesSection
+              lang={lang}
+              vehicleClass={vehicleClass}
+              selectedServiceId={selectedServiceId}
+              onVehicleClassChange={setVehicleClass}
+              onSelectService={handleSelectService}
+            />
+          </>
+        )}
 
         <CafeSection
           lang={lang}

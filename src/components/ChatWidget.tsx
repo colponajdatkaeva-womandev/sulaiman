@@ -97,20 +97,20 @@ const COMING_SOON_CHAT: Record<Language, Pick<ChatCopy, 'bookLink' | 'welcome' |
   ru: {
     bookLink: 'Узнать об открытии',
     welcome:
-      'Здравствуйте! Автомойка «Сулайман» ещё не открыта, мы планируем открыться летом 2027 года. Расскажу о будущих услугах, ориентировочных ценах и кафе.',
-    suggestions: ['Когда вы откроетесь?', 'Какие услуги будут?', 'Сколько примерно будет стоить мойка?'],
+      'Здравствуйте! Автомойка самообслуживания «Сулайман» ещё не открыта. Расскажу, как она будет работать и что будет в кафе.',
+    suggestions: ['Когда вы откроетесь?', 'Как это будет работать?', 'Что будет в кафе?'],
   },
   ky: {
     bookLink: 'Ачылышын билүү',
     welcome:
-      'Саламатсызбы! «Сулайман» унаа жуучу жайы азырынча ачыла элек, 2027-жылдын жайында ачууну пландап жатабыз. Болочок кызматтар, болжолдуу баалар жана кафе тууралуу айтып берем.',
-    suggestions: ['Качан ачыласыздар?', 'Кандай кызматтар болот?', 'Жуу болжол менен канча турат?'],
+      'Саламатсызбы! «Сулайман» өзүн-өзү тейлөөчү автомойкасы азырынча ачыла элек. Кантип иштерин жана кафеде эмне болорун айтып берем.',
+    suggestions: ['Качан ачыласыздар?', 'Кантип иштейт?', 'Кафеде эмне болот?'],
   },
   en: {
     bookLink: 'Get opening news',
     welcome:
-      'Hello! The Sulayman car wash is not open yet; we plan to open in summer 2027. I can tell you about the planned services, estimated prices and the cafe.',
-    suggestions: ['When do you open?', 'What services will you offer?', 'Roughly how much will a wash cost?'],
+      'Hello! The Sulayman self-service car wash is not open yet. I can tell you how it will work and what the cafe will offer.',
+    suggestions: ['When do you open?', 'How will it work?', 'What will the cafe serve?'],
   },
 };
 

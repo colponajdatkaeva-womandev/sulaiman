@@ -13,7 +13,7 @@ const WAITLIST_COPY: Record<
   ru: {
     kicker: 'Скоро открытие',
     title: 'Сообщим, когда откроемся',
-    lead: 'Автомойка ещё не работает: мы планируем открыться летом 2027 года. Напишите нам в WhatsApp, и мы сообщим вам об открытии.',
+    lead: 'Автомойка ещё не работает, мы готовимся к открытию. Напишите нам в WhatsApp, и мы сообщим вам об открытии.',
     button: 'Сообщите мне об открытии',
     note: 'Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».',
     message: 'Здравствуйте! Сообщите мне, пожалуйста, когда откроется автомойка «Сулайман» в Казармане.',
@@ -21,7 +21,7 @@ const WAITLIST_COPY: Record<
   ky: {
     kicker: 'Жакында ачылат',
     title: 'Ачылганда кабар беребиз',
-    lead: 'Унаа жуучу жай азырынча иштей элек: 2027-жылдын жайында ачууну пландап жатабыз. Бизге WhatsApp аркылуу жазыңыз, ачылганда сизге кабар беребиз.',
+    lead: 'Унаа жуучу жай азырынча иштей элек, ачылышына даярданып жатабыз. Бизге WhatsApp аркылуу жазыңыз, ачылганда сизге кабар беребиз.',
     button: 'Ачылганда кабар бергиле',
     note: 'Даяр билдирүү менен WhatsApp ачылат. «Жөнөтүү» баскычын басуу гана калат.',
     message: 'Саламатсызбы! Казармандагы «Сулайман» унаа жуучу жайы ачылганда мага кабар берип коюңузчу.',
@@ -29,7 +29,7 @@ const WAITLIST_COPY: Record<
   en: {
     kicker: 'Opening soon',
     title: 'We will tell you when we open',
-    lead: 'The car wash is not open yet: we plan to open in summer 2027. Write to us on WhatsApp and we will let you know when we open.',
+    lead: 'The car wash is not open yet, we are preparing for the opening. Write to us on WhatsApp and we will let you know when we open.',
     button: 'Tell me when you open',
     note: 'WhatsApp opens with a ready-made message. All you need to do is press Send.',
     message: 'Hello! Please let me know when the Sulayman car wash in Kazarman opens.',
